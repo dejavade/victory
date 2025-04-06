@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена | 80 лет Победы</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --red: #b22234;
+            --dark: #333;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff9ee 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            user-select: none;
+        }
+        
+        .error-container {
+            max-width: 800px;
+            padding: 2rem;
+            margin: 0 auto;
+        }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--red);
+            margin: 0;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            line-height: 1;
+        }
+        
+        .error-title {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin: 1rem 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .error-message {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .ribbon {
+            height: 8px;
+            background: linear-gradient(
+                to right,
+                #000 0%, #000 20%, 
+                var(--gold) 20%, var(--gold) 40%,
+                #000 40%, #000 60%,
+                var(--gold) 60%, var(--gold) 80%,
+                #000 80%, #000 100%
+            );
+            width: 100%;
+            margin: 1rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .st-george {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .st-george-inner {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--red);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-title {
+                font-size: 2rem;
+            }
+            
+            .error-message {
+                font-size: 1.1rem;
+            }
+            
+            .st-george {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .st-george-inner {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 3rem;
+            }
+            
+            .error-title {
+                font-size: 1.5rem;
+            }
+            
+            .error-message {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="st-george">
+            <div class="st-george-inner">404</div>
+        </div>
+        
+        <h1 class="error-code">404</h1>
+        <div class="ribbon"></div>
+        <h2 class="error-title">Страница не найдена</h2>
+        <p class="error-message">
+            К сожалению, запрашиваемая вами страница не существует.<br>
+            Возможно, она была перемещена или удалена.
+        </p>
+        <a href="/" class="btn">Вернуться на главную</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Москва - город-герой</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --red: #c80815;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/moscow_hero_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--red);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .img-container img {
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover img {
+            transform: scale(1.03);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(200, 8, 21, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--gold);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Москва - город-герой</h1>
+            <p class="lead">Символ мужества и стойкости в годы Великой Отечественной войны</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Город воинской славы</h2>
+                    <p class="fs-5">8 мая 1965 года Москве было присвоено почётное звание "Город-Герой" за массовый героизм и мужество её защитников, проявленные в борьбе за свободу и независимость Родины.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Битва за Москву</h3>
+                <p>Оборона Москвы (30 сентября 1941 - 20 апреля 1942) - одно из ключевых сражений Великой Отечественной войны. Немецкое командование рассматривало взятие Москвы как главную цель операции "Барбаросса".</p>
+                <p>В результате успешного контрнаступления советских войск 5-6 декабря 1941 года враг был отброшен от столицы на 100-250 км. Эта победа имела огромное военное и политическое значение, развеяв миф о непобедимости гитлеровской армии.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Велика Россия, а отступать некуда - позади Москва!<br>— Политрук Клочков, 16 ноября 1941</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/moscow_battle.jpg' %}" alt="Битва за Москву" class="img-fluid w-100">
+                    <div class="img-caption">Немецкие войска на подступах к Москве, зима 1941 года</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника обороны Москвы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>30 сентября 1941</h4>
+                    <p>Начало операции "Тайфун" - наступления немецких войск на Москву.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>15-16 октября 1941</h4>
+                    <p>Эвакуация правительственных учреждений, начало строительства оборонительных рубежей.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>7 ноября 1941</h4>
+                    <p>Парад на Красной площади, с которого войска уходили прямо на фронт.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>5-6 декабря 1941</h4>
+                    <p>Начало контрнаступления советских войск под Москвой.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/moscow_parade.jpg' %}" alt="Парад на Красной площади" class="img-fluid w-100">
+                    <div class="img-caption">Легендарный парад 7 ноября 1941 года на Красной площади</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Парад 7 ноября 1941 года</h3>
+                <p>В самый критический момент битвы, когда враг стоял у ворот столицы, 7 ноября 1941 года на Красной площади состоялся традиционный военный парад в честь годовщины Октябрьской революции.</p>
+                <p>Это событие имело огромное психологическое значение, показав всему миру, что Москва стоит и будет стоять непоколебимо. Многие воинские части отправились с парада прямо на фронт.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-star text-gold me-2"></i>В параде участвовало 28,5 тысяч солдат</li>
+                    <li><i class="fas fa-star text-gold me-2"></i>140 артиллерийских орудий</li>
+                    <li><i class="fas fa-star text-gold me-2"></i>160 танков</li>
+                    <li><i class="fas fa-star text-gold me-2"></i>232 автомашины</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Наследие подвига</h2>
+                    <p class="fs-5">Сегодня память о героической обороне Москвы увековечена в многочисленных памятниках, мемориалах и названиях улиц. Обелиск "Москва - город-герой" на площади Дрогомиловской заставы, мемориальный комплекс на Поклонной горе, музей обороны Москвы - все они рассказывают о беспримерном мужестве защитников столицы.</p>
+                    <p>Звание "Город-Герой" - это не только дань памяти, но и напоминание будущим поколениям о цене, которую заплатили наши предки за мирное небо над головой.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память вместе</h3>
+            <p>Присоединяйтесь к цифровому Бессмертному полку</p>
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg"><i class="fas fa-camera me-2"></i>Добавить героя</a>
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-light btn-lg"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+           
+         
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

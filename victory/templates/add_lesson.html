@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container victory-theme py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-video"></i> Добавить видеоурок
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label">Название урока</label>
+                            {{ form.title }}
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label">Описание</label>
+                            {{ form.description }}
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label">Видеофайл</label>
+                            {{ form.video_file }}
+                            <small class="form-text text-muted">
+                                Максимальный размер: 50MB (MP4, WebM, OGG)
+                            </small>
+                        </div>
+                        
+                        <div class="form-group text-center mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="fas fa-save"></i> Сохранить урок
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

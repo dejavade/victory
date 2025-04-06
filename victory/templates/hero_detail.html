@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container victory-theme py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-star"></i> {{ hero.full_name }}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center">
+                            <img src="{{ hero.photo.url }}" 
+                                 class="img-fluid rounded hero-preview-img" 
+                                 alt="{{ hero.full_name }}"
+                                 onerror="this.src='{% static 'images/default-hero.jpg' %}'">
+                        </div>
+                        <div class="col-md-7">
+                            {% if hero.rank %}
+                            <p class="hero-rank"><strong>Звание:</strong> {{ hero.rank }}</p>
+                            {% endif %}
+                            <p class="hero-description">{{ hero.description }}</p>
+                            <small class="text-muted">Добавлено: {{ hero.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="{% url 'profile' %}" class="btn btn-outline-danger">
+                        <i class="fas fa-arrow-left"></i> Назад в личный кабинет
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

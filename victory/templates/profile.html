@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container victory-theme py-5">
+    {% if not user.is_authenticated %}
+        <div class="alert alert-danger text-center">
+            <h4><i class="fas fa-exclamation-triangle"></i> Доступ запрещен</h4>
+            <p>Пожалуйста, <a href="{% url 'login' %}">войдите в систему</a> для доступа к личному кабинету.</p>
+        </div>
+    {% else %}
+  
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-medal"></i> Добавить участника "Бессмертного полка"
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <input type="hidden" name="form_type" value="add_hero">
+                            
+                            <div class="form-group row mb-3">
+                                <label class="col-sm-3 col-form-label">Фото героя</label>
+                                <div class="col-sm-9">
+                                    <input type="file" name="photo" class="form-control" required accept="image/*">
+                                    <small class="form-text text-muted">
+                                        Выберите фотографию героя (JPG/PNG)
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group row mb-3">
+                                <label class="col-sm-3 col-form-label">ФИО героя</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="full_name" class="form-control" required 
+                                           value="{{ request.POST.full_name }}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group row mb-3">
+                                <label class="col-sm-3 col-form-label">Звание/должность</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="rank" class="form-control" 
+                                           placeholder="Например: Лейтенант, Санитарка"
+                                           value="{{ request.POST.rank }}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group row mb-4">
+                                <label class="col-sm-3 col-form-label">История подвига</label>
+                                <div class="col-sm-9">
+                                    <textarea name="description" class="form-control" rows="3" required 
+                                              placeholder="Расскажите о боевом пути и подвигах">{{ request.POST.description }}</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group row">
+                                <div class="col-sm-9 offset-sm-3">
+                                    <button type="submit" class="btn btn-danger btn-block">
+                                        <i class="fas fa-plus-circle"></i> Добавить героя
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 class="mb-0">
+                                <i class="fas fa-user-shield"></i> Личный кабинет
+                            </h2>
+                            <div>
+                                <small>День Победы</small>
+                                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-light ml-3">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="avatar-container mb-4">
+                                    {% if user.avatar and user.avatar.url %}
+                                        <img src="{{ user.avatar.url }}" 
+                                             class="img-fluid rounded-circle border border-danger avatar-img" 
+                                             alt="Аватар"
+                                             onerror="this.src='{% static 'users/avatars/default.png' %}'">
+                                    {% else %}
+                                        <img src="{% static 'users/avatars/default.png' %}" 
+                                             class="img-fluid rounded-circle border border-danger avatar-img" 
+                                             alt="Аватар по умолчанию">
+                                    {% endif %}
+                                                                
+                                    <div class="mt-3">
+                                        <h4>{{ user.get_full_name }}</h4>
+                                        <p class="text-muted">{{ user.email }}</p>
+                                        <p class="text-muted">Зарегистрирован: {{ user.date_joined|date:"d.m.Y" }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-8">
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="form_type" value="update_profile">
+                                    
+                                    <div class="form-group row mb-4">
+                                        <label class="col-sm-3 col-form-label">Email</label>
+                                        <div class="col-sm-9">
+                                            <input type="email" class="form-control" 
+                                                   value="{{ user.email }}" readonly>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row mb-4">
+                                        <label class="col-sm-3 col-form-label">Имя</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" name="first_name" 
+                                                   value="{% if request.POST.first_name %}{{ request.POST.first_name }}{% else %}{{ user.first_name }}{% endif %}"
+                                                   class="form-control">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row mb-4">
+                                        <label class="col-sm-3 col-form-label">Фамилия</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" name="last_name"
+                                                   value="{% if request.POST.last_name %}{{ request.POST.last_name }}{% else %}{{ user.last_name }}{% endif %}"
+                                                   class="form-control">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row mb-4">
+                                        <label class="col-sm-3 col-form-label">Аватар</label>
+                                        <div class="col-sm-9">
+                                            <input type="file" name="avatar" 
+                                                   accept="image/*"
+                                                   class="form-control-file">
+                                            {% if user.avatar %}
+                                            <div class="mt-2">
+                                                <small>Текущий аватар:</small>
+                                                <img src="{{ user.avatar.url }}" width="50" class="ml-2">
+                                            </div>
+                                            {% endif %}
+                                            <small class="form-text text-muted">
+                                                Рекомендуемый размер: 300x300 px (JPG/PNG)
+                                            </small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <div class="col-sm-9 offset-sm-3">
+                                            <button type="submit" class="btn btn-danger btn-block">
+                                                <i class="fas fa-save"></i> Сохранить изменения
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row justify-content-center mt-5">
+            
+            <div class="col-lg-10">
+                <div class="card shadow-lg border-victory-gold">
+                    <div class="card-header bg-victory-gold text-dark">
+                        <h4 class="mb-0">
+                            <i class="fas fa-newspaper"></i> Управление контентом
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                        
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-victory-red">
+                                            <i class="fas fa-bullhorn"></i> Новости
+                                        </h5>
+                                        <div class="d-grid gap-2 mt-3">
+                                            <a href="{% url 'news_list' %}" class="btn btn-victory-red">
+                                                <i class="fas fa-list"></i> Все новости
+                                            </a>
+                                            {% if user.is_superuser %}
+                                            <a href="{% url 'add_news' %}" class="btn btn-victory-dark-red mt-2">
+                                                <i class="fas fa-plus"></i> Добавить новость
+                                            </a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                       
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-victory-blue">
+                                            <i class="fas fa-book-open"></i> Статьи
+                                        </h5>
+                                        <div class="d-grid gap-2 mt-3">
+                                            <a href="{% url 'articles_list' %}" class="btn btn-victory-blue">
+                                                <i class="fas fa-list"></i> Все статьи
+                                            </a>
+                                            <a href="{% url 'add_article' %}" class="btn btn-victory-dark-blue mt-2">
+                                                <i class="fas fa-plus"></i> Новая статья
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                  
+                            <div class="col-md-4">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-victory-green">
+                                            <i class="fas fa-star"></i> Герои
+                                        </h5>
+                                        <div class="d-grid gap-2 mt-3">
+                                            <a href="/" class="btn btn-victory-green" ">
+                                                <i class="fas fa-list"></i> Все герои
+                                            </a>
+                                            <a href="/users/my_cabinet" class="btn btn-victory-dark-green mt-2" ">
+                                                <i class="fas fa-plus"></i> Новый герой
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-10">
+                <h3 class="text-center mb-4" style="color: #c80815;">
+                    <i class="fas fa-star"></i> Мои герои
+                </h3>
+                
+                {% if user_heroes %}
+                    <div class="row">
+                        {% for hero in user_heroes %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-lg border-danger h-100">
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-4 text-center">
+                                            <img src="{{ hero.photo.url }}" 
+                                                 class="img-fluid rounded hero-preview-img" 
+                                                 alt="{{ hero.full_name }}"
+                                                 onerror="this.src='{% static 'images/default-hero.jpg' %}'">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h4>{{ hero.full_name }}</h4>
+                                            {% if hero.rank %}
+                                            <p class="hero-rank"><strong>Звание:</strong> {{ hero.rank }}</p>
+                                            {% endif %}
+                                            <p class="hero-description">{{ hero.description|truncatechars:150 }}</p>
+                                            <small class="text-muted">Добавлено: {{ hero.created_at|date:"d.m.Y" }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted">Вы еще не добавили ни одного героя</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+    {% endif %}
+</div>
+<!-- В блоке управления контентом добавьте новую карточку -->
+<div class="col-md-4 mb-3 mb-md-0">
+    <div class="card h-100 border-0">
+        <div class="card-body">
+            <h5 class="card-title text-victory-purple">
+                <i class="fas fa-medal"></i> Тест по ВОВ
+            </h5>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{% url 'ww2_test' %}" class="btn btn-victory-purple">
+                    <i class="fas fa-star"></i> Пройти тест
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- После секции "Мои герои" добавьте: -->
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <h3 class="text-center mb-4" style="color: #c80815;">
+            <i class="fas fa-medal"></i> Мои результаты теста по ВОВ
+        </h3>
+        
+        {% if user.ww2_test_results.all %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="bg-danger text-white">
+                        <tr>
+                            <th>Дата</th>
+                            <th>Результат</th>
+                            <th>Награда</th>
+                            <th>Сертификат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in user.ww2_test_results.all %}
+                        <tr>
+                            <td>{{ result.date_taken|date:"d.m.Y H:i" }}</td>
+                            <td>{{ result.score }} из {{ result.max_score }}</td>
+                            <td>
+                                {% if result.get_medal == "gold" %}
+                                    <i class="fas fa-medal text-warning" title="Золотая звезда"></i> Золотая звезда
+                                {% elif result.get_medal == "silver" %}
+                                    <i class="fas fa-medal text-secondary" title="Серебряная звезда"></i> Серебряная звезда
+                                {% elif result.get_medal == "bronze" %}
+                                    <i class="fas fa-medal" style="color: #cd7f32;" title="Бронзовая звезда"></i> Бронзовая звезда
+                                {% else %}
+                                    Сертификат участника
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.certificate %}
+                                    <a href="{{ result.certificate.url }}" download class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-download"></i> Скачать
+                                    </a>
+                                {% else %}
+                                    Недоступен
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted">Вы еще не проходили тест по Великой Отечественной войне</p>
+                <a href="{% url 'ww2_test' %}" class="btn btn-danger">
+                    <i class="fas fa-star"></i> Пройти тест
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="col-md-4 mb-3 mb-md-0">
+    <div class="card h-100 border-0">
+        <div class="card-body">
+            <h5 class="card-title text-victory-purple">
+                <i class="fas fa-video"></i> Видеоуроки
+            </h5>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{% url 'lessons_list' %}" class="btn btn-victory-purple">
+                    <i class="fas fa-list"></i> Все уроки
+                </a>
+                {% if user.is_superuser %}
+                <a href="{% url 'add_lesson' %}" class="btn btn-victory-dark-purple mt-2">
+                    <i class="fas fa-plus"></i> Добавить урок
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.victory-theme {
+    background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)); 
+                
+    background-size: cover;
+    min-height: 100vh;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background: linear-gradient(45deg, #d4af37, #c80815) !important;
+    border-bottom: 3px solid #d4af37;
+}
+
+.bg-victory-gold {
+    background: linear-gradient(45deg, #d4af37, #f1c40f) !important;
+}
+
+.text-victory-red {
+    color: #c80815;
+}
+
+.text-victory-blue {
+    color: #2980b9;
+}
+
+.text-victory-green {
+    color: #27ae60;
+}
+
+/* Кнопки */
+.btn-victory-red {
+    background-color: #c80815;
+    border-color: #d4af37;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-victory-dark-red {
+    background-color: #8b0000;
+    border-color: #c80815;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-victory-blue {
+    background-color: #2980b9;
+    border-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-victory-dark-blue {
+    background-color: #1a5276;
+    border-color: #2980b9;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-victory-green {
+    background-color: #27ae60;
+    border-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-victory-dark-green {
+    background-color: #1e8449;
+    border-color: #27ae60;
+    color: white;
+    font-weight: bold;
+}
+
+
+.btn-victory-red:hover,
+.btn-victory-dark-red:hover,
+.btn-victory-blue:hover,
+.btn-victory-dark-blue:hover,
+.btn-victory-green:hover,
+.btn-victory-dark-green:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: white;
+}
+
+.avatar-container {
+    position: relative;
+}
+
+.avatar-img, .hero-preview-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 3px solid #d4af37 !important;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.hero-preview-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.btn-danger {
+    background-color: #c80815;
+    border-color: #d4af37;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #a00611;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.form-control {
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+}
+
+.form-control:focus {
+    border-color: #c80815;
+    box-shadow: 0 0 0 0.2rem rgba(200, 8, 21, 0.25);
+}
+
+.hero-rank {
+    color: #d4af37;
+    font-size: 1.1rem;
+}
+
+.hero-description {
+    font-style: italic;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .avatar-img, .hero-preview-img {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 1rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>80 лет Победы</title>
+    <link rel="stylesheet" href="{% static 'assets/index-LquGVaBG.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        #root {
+            flex: 1;
+            padding-bottom: 500px; 
+        }
+
+   
+        .memorial-footer {
+            background: linear-gradient(135deg, #d4af37 0%, #c80815 100%);
+            color: white;
+            padding: 40px 0;
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+            transform: translateY(250px); 
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .memorial-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .memorial-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .memorial-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .login-btn {
+            background: white;
+            color: #c80815;
+            font-weight: bold;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #0088cc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .telegram-link i {
+            margin-right: 10px;
+        }
+
+    
+        @media (max-width: 1200px) {
+            
+            #root {
+                padding-bottom: 200px;
+            }
+            .memorial-footer {
+                transform: translateY(400px); 
+            }
+        }
+
+        @media (max-width: 992px) {
+            /* Планшеты */
+            #root {
+                padding-bottom: 500px; 
+            }
+            .memorial-footer {
+                transform: translateY(500px); 
+            }
+        }
+
+        @media (max-width: 768px) {
+            
+            #root {
+                padding-bottom: 500px; 
+            }
+            .memorial-footer {
+                transform: translateY(600px); 
+                padding: 30px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            /* Мобильные устройства */
+            #root {
+                padding-bottom: 900px; 
+            }
+            .memorial-footer {
+                transform: translateY(700px); 
+                padding: 25px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Маленькие мобильные */
+            #root {
+                padding-bottom: 800px; 
+            }
+            .memorial-footer {
+                transform: translateY(800px);
+                padding: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <footer class="memorial-footer">
+        <div class="footer-container">
+            <div class="memorial-content">
+                <h2 class="memorial-title">
+                    <i class="fas fa-star memorial-icon"></i>Сохраним память вместе<i class="fas fa-star memorial-icon"></i>
+                </h2>
+
+                <p class="memorial-text">
+                    Присоединяйтесь к цифровому Бессмертному полку. Добавьте фотографию и историю вашего героя, 
+                    напишите письмо благодарности. Давайте вместе сохраним память о подвиге наших предков!
+                </p>
+
+                <div class="action-buttons">
+                    <div class="action-btn">
+                        <i class="fas fa-camera"></i> Добавить в полк
+                    </div>
+                    <div class="action-btn">
+                        <i class="fas fa-envelope"></i> Написать письмо
+                    </div>
+                </div>
+
+                <p>Для участия войдите в личный кабинет</p>
+
+                {% if user.is_authenticated %}
+                    <a href="/users/my_cabinet/" class="login-btn">
+                        <i class="fas fa-user"></i> Личный кабинет
+                    </a>
+                {% else %}
+                    <a href="/users/login/" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </a>
+                {% endif %}
+                
+
+                <a href="https://t.me/helpvictorybot_bot" class="telegram-link" target="_blank">
+                    <i class="fab fa-telegram-plane"></i> Помощь
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="{% static 'assets/index-BKK_3IpU.js' %}"></script>
+</body>
+</html>

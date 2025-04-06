@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции памяти - сохраним историю вместе</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --burgundy: #800020;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/akcii_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--burgundy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .campaign-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .campaign-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .campaign-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .btn-campaign {
+            background-color: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+        }
+        
+        .btn-campaign:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--burgundy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Акции памяти</h1>
+            <p class="lead">Сохраним историю Великой Победы вместе</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Участвуйте в патриотических акциях</h2>
+                    <p class="fs-5">Каждый год миллионы людей по всему миру принимают участие в акциях, посвященных памяти героев Великой Отечественной войны. Присоединяйтесь и вы к этим важным инициативам!</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/georg_ribbon.jpg' %}" class="card-img-top campaign-img" alt="Георгиевская лента">
+                        <div class="card-body">
+                            <h3 class="card-title">Георгиевская лента</h3>
+                            <p class="card-text">Символ воинской славы России, объединяющий поколения. Ежегодно в рамках акции раздается более 20 миллионов лент по всей стране и за рубежом.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-info-circle me-2"></i>С 2023 года имеет официальный статус символа воинской славы России</p>
+                            </div>
+                            <a href="https://георгиевскаяленточка.рф" target="_blank" class="btn btn-campaign">Узнать больше</a>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/immortal_regiment.jpg' %}" class="card-img-top campaign-img" alt="Бессмертный полк">
+                        <div class="card-body">
+                            <h3 class="card-title">Бессмертный полк</h3>
+                            <p class="card-text">Народное шествие с портретами героев войны. В 2024 году акция объединила более 12 миллионов человек в России и 90 странах мира.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-users me-2"></i>Примите участие онлайн - разместите фото своего героя</p>
+                            </div>
+                            <a href="/users/my_cabinet" target="_blank" class="btn btn-campaign">Добавить героя</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/victory_dictation.jpg' %}" class="card-img-top campaign-img" alt="Диктант Победы">
+                        <div class="card-body">
+                            <h3 class="card-title">Диктант Победы</h3>
+                            <p class="card-text">Международный исторический тест о событиях Великой Отечественной войны. В 2024 году участие приняли более 2 миллионов человек.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-pen me-2"></i>Проверьте свои знания военной истории</p>
+                            </div>
+                            <a href="https://диктантпобеды.рф" target="_blank" class="btn btn-campaign">Участвовать</a>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/victory_train.jpg' %}" class="card-img-top campaign-img" alt="Поезд Победы">
+                        <div class="card-body">
+                            <h3 class="card-title">Поезд Победы</h3>
+                            <p class="card-text">Уникальный передвижной музей с иммерсивными экспозициями. За 4 года работы его посетили более 1,13 миллиона человек.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-train me-2"></i>Маршрут 2025 года включает города-герои</p>
+                            </div>
+                            <a href="https://поездпобеды.рф" target="_blank" class="btn btn-campaign">Маршрут следования</a>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/candle_memory.jpg' %}" class="card-img-top campaign-img" alt="Свеча памяти">
+                        <div class="card-body">
+                            <h3 class="card-title">Свеча памяти</h3>
+                            <p class="card-text">Всероссийская акция зажжения свечей в память о 27 миллионах погибших в Великой Отечественной войне.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-fire me-2"></i>Зажгите виртуальную свечу на сайте акции</p>
+                            </div>
+                            <a href="https://деньпамяти.рф" target="_blank" class="btn btn-campaign">Зажечь свечу</a>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card campaign-card">
+                        <img src="{% static 'images/garden_memory.jpg' %}" class="card-img-top campaign-img" alt="Сад памяти">
+                        <div class="card-body">
+                            <h3 class="card-title">Сад памяти</h3>
+                            <p class="card-text">Международная акция по высадке 27 миллионов деревьев в честь каждого погибшего в годы войны.</p>
+                            <div class="highlight">
+                                <p><i class="fas fa-tree me-2"></i>Участвуют все регионы России и более 50 стран</p>
+                            </div>
+                            <a href="https://садпамяти2024.рф" target="_blank" class="btn btn-campaign">Принять участие</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о Великой Победе вместе</h3>
+            <p class="mb-4">Присоединяйтесь к нашим акциям и инициативам</p>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

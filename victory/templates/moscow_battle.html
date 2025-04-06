@@ -1,0 +1,359 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Битва за Москву - решающее сражение Великой Отечественной</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --burgundy: #800020;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/moscow_battle_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--burgundy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(128, 0, 32, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--burgundy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--burgundy);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Битва за Москву</h1>
+            <p class="lead">Решающее сражение Великой Отечественной войны</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Переломный момент войны</h2>
+                    <p class="fs-5">Битва за Москву (30 сентября 1941 - 20 апреля 1942) стала первым стратегическим поражением вермахта во Второй мировой войне. Героическая оборона столицы и последующее контрнаступление Красной Армии разрушили миф о непобедимости гитлеровской Германии.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Оборона Москвы</h3>
+                <p>К октябрю 1941 года немецкие войска подошли к Москве на расстояние 25-30 км. В критической ситуации были предприняты беспрецедентные меры по обороне города: формировались дивизии народного ополчения, строились оборонительные рубежи, проводилась массовая эвакуация предприятий.</p>
+                <p>7 ноября 1941 года на Красной площади состоялся исторический военный парад, с которого войска уходили прямо на фронт.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Велика Россия, а отступать некуда - позади Москва!<br>— Политрук В.Г. Клочков, 16 ноября 1941</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/moscow_defense.jpg' %}" alt="Оборона Москвы" class="img-fluid w-100">
+                    <div class="img-caption">Советские войска на подступах к Москве, ноябрь 1941</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры битвы</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">203</div>
+                    <div class="stat-label">дня сражения</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1.8M</div>
+                    <div class="stat-label">потерь врага</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100-120</div>
+                    <div class="stat-label">км отброшен враг</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">28</div>
+                    <div class="stat-label">панфиловцев</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника битвы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>30 сентября 1941</h4>
+                    <p>Начало операции "Тайфун" - наступления немецких войск на Москву.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>15-16 ноября 1941</h4>
+                    <p>Второе наступление на Москву. Подвиг 28 панфиловцев у разъезда Дубосеково.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>5-6 декабря 1941</h4>
+                    <p>Начало контрнаступления Красной Армии под Москвой.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>8 января 1942</h4>
+                    <p>Общее наступление советских войск на западном направлении.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>20 апреля 1942</h4>
+                    <p>Официальное завершение битвы за Москву.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/parade_1941.jpg' %}" alt="Парад 7 ноября 1941" class="img-fluid w-100">
+                    <div class="img-caption">Легендарный парад 7 ноября 1941 года на Красной площади</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Парад на Красной площади</h3>
+                <p>7 ноября 1941 года, когда фронт проходил в 70-100 км от Москвы, на Красной площади состоялся традиционный военный парад в честь 24-й годовщины Октябрьской революции. Это событие имело огромное морально-политическое значение.</p>
+                <p>В параде участвовало около 28,5 тысяч человек, 140 артиллерийских орудий, 160 танков и 232 автомашины. Войска уходили с парада прямо на фронт.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-calendar-day text-gold me-2"></i>7 ноября 1941 года</li>
+                    <li><i class="fas fa-users text-gold me-2"></i>28,500 участников</li>
+                    <li><i class="fas fa-tank text-gold me-2"></i>160 танков</li>
+                </ul>
+            </div>
+        </section>
+
+  
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о подвиге</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/tomb_unknown.jpg' %}" class="card-img-top" alt="Могила Неизвестного Солдата">
+                        <div class="card-body">
+                            <h5 class="card-title">Могила Неизвестного Солдата</h5>
+                            <p class="card-text">Мемориал у Кремлевской стены в память о павших защитниках Москвы.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/panfilov.jpg' %}" class="card-img-top" alt="Памятник панфиловцам">
+                        <div class="card-body">
+                            <h5 class="card-title">Памятник 28 панфиловцам</h5>
+                            <p class="card-text">Мемориал у разъезда Дубосеково, где совершили подвиг герои-панфиловцы.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/museum_moscow.jpg' %}" class="card-img-top" alt="Музей обороны Москвы">
+                        <div class="card-body">
+                            <h5 class="card-title">Музей обороны Москвы</h5>
+                            <p class="card-text">Экспозиция, посвященная событиям битвы за Москву.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Историческое значение</h2>
+                    <p class="fs-5">Битва за Москву стала первым крупным поражением вермахта во Второй мировой войне. План "Барбаросса" был сорван, война приняла затяжной характер. Победа под Москвой укрепила моральный дух советского народа и армии, способствовала созданию антигитлеровской коалиции.</p>
+                    <p>Подвиг защитников Москвы навсегда вошел в историю как символ мужества, стойкости и героизма. 8 мая 1965 года Москве было присвоено звание "Город-Герой".</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о защитниках Москвы</h3>
+            <a href="/users/articles/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-book me-2"></i>Читать истории</a>
+            <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+            <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+
+            </div>
+            
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

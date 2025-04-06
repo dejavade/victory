@@ -1,0 +1,356 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новороссийск - город-герой</title>
+ 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --navy: #1a3e72;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/novorossiysk_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 62, 114, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--navy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Новороссийск - город-герой</h1>
+            <p class="lead">Город-порт, ставший символом несгибаемого мужества в годы Великой Отечественной войны</p>
+        </div>
+    </header>
+
+ 
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Город воинской славы</h2>
+                    <p class="fs-5">14 сентября 1973 года Новороссийску было присвоено звание города-героя за выдающиеся заслуги перед Родиной, массовый героизм и мужество, проявленные защитниками города в борьбе за свободу и независимость Отечества.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Оборона Малой земли</h3>
+                <p>В ночь с 3 на 4 февраля 1943 года десантный отряд моряков под командованием майора Цезаря Куникова захватил плацдарм южнее Новороссийска, вошедший в историю как "Малая земля".</p>
+                <p>393 дня длилась героическая оборона этого клочка земли площадью всего 30 квадратных километров. За это время советские войска отразили 18 крупных атак противника.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Нам в сорок третьем выпала судьба - держаться насмерть на краю плацдарма...<br>— Из песни о Малой земле</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/malaya_zemlya.jpg' %}" alt="Оборона Малой земли" class="img-fluid w-100">
+                    <div class="img-caption">Моряки-десантники на Малой земле, 1943 год</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры подвига</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">393</div>
+                    <div class="stat-label">дней обороны</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">кв.км площадь</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">крупных атак</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">16.9K</div>
+                    <div class="stat-label">героев</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника сражений</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>август 1942</h4>
+                    <p>Начало наступления немецко-румынских войск на Новороссийск.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>10 сентября 1942</h4>
+                    <p>Войска противника врываются в город, начинаются уличные бои.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>4 февраля 1943</h4>
+                    <p>Высадка десанта на Малую землю под командованием Ц.Л. Куникова.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>16 сентября 1943</h4>
+                    <p>Освобождение Новороссийска в ходе Новороссийско-Таманской операции.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>октябрь 1943</h4>
+                    <p>Полное освобождение Таманского полуострова.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/novorossiysk_battle.jpg' %}" alt="Освобождение Новороссийска" class="img-fluid w-100">
+                    <div class="img-caption">Советские войска в освобожденном Новороссийске, сентябрь 1943</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Освобождение города</h3>
+                <p>16 сентября 1943 года в результате Новороссийско-Таманской операции город был полностью освобожден от немецко-фашистских захватчиков. Эта победа стала важным этапом в освобождении всего Кавказа.</p>
+                <p>За время оккупации город был практически полностью разрушен. Из 20 тысяч жителей в живых осталось лишь около 150 человек, прятавшихся в катакомбах и окрестностях.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-ship text-gold me-2"></i>Черноморский флот сыграл ключевую роль в освобождении</li>
+                    <li><i class="fas fa-medal text-gold me-2"></i>21 часть и соединение получили почетное наименование "Новороссийских"</li>
+                    <li><i class="fas fa-star text-gold me-2"></i>19 воинов удостоены звания Героя Советского Союза</li>
+                </ul>
+            </div>
+        </section>
+
+   
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о подвиге</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/memorial_malaya.jpg' %}" class="card-img-top" alt="Мемориал Малая земля">
+                        <div class="card-body">
+                            <h5 class="card-title">Мемориал "Малая земля"</h5>
+                            <p class="card-text">Грандиозный памятник в форме десантного корабля, врывающегося в берег.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/line_ruin.jpg' %}" class="card-img-top" alt="Линия обороны">
+                        <div class="card-body">
+                            <h5 class="card-title">"Линия обороны"</h5>
+                            <p class="card-text">Мемориальный комплекс на рубеже, где был остановлен враг в 1942 году.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/kunikov.jpg' %}" class="card-img-top" alt="Памятник Куникову">
+                        <div class="card-body">
+                            <h5 class="card-title">Памятник Цезарю Куникову</h5>
+                            <p class="card-text">Командиру десантного отряда, герою Малой земли.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Наследие героев</h2>
+                    <p class="fs-5">Сегодня Новороссийск - это город-труженик и город-памятник. Здесь бережно хранят воспоминания о подвиге защитников Малой земли и всех, кто сражался за свободу города.</p>
+                    <p>Звание "Город-Герой" напоминает нам о цене, которую заплатили защитники Новороссийска за мирное небо над головой. Их мужество навсегда останется примером для будущих поколений.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Новороссийска</h3>
+            <p class="mb-4">Присоединяйтесь к проекту "Морская слава Новороссийска"</p>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

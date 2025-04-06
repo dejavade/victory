@@ -1,0 +1,357 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курская битва - величайшее танковое сражение в истории</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --burgundy: #800020;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/kursk_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--burgundy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(128, 0, 32, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--burgundy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--burgundy);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Курская битва</h1>
+            <p class="lead">Величайшее танковое сражение в истории</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Завершение коренного перелома</h2>
+                    <p class="fs-5">Курская битва (5 июля - 23 августа 1943) стала решающим сражением Великой Отечественной войны, в котором Красная Армия окончательно перехватила стратегическую инициативу. В ходе 50 дней ожесточенных боев были сорваны последние попытки вермахта провести крупное наступление на Восточном фронте.</p>
+                </div>
+            </div>
+        </section>
+
+    
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Операция "Цитадель"</h3>
+                <p>Немецкое командование планировало операцию "Цитадель" - срезать Курский выступ, окружить и уничтожить советские войска. Для этого были сосредоточены лучшие силы: 50 дивизий, включая 16 танковых, около 900 тыс. человек, до 3 тыс. танков.</p>
+                <p>Советское командование, благодаря разведданным, знало о планах противника и создало глубокоэшелонированную оборону глубиной до 300 км.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Если битва под Сталинградом предвещала закат немецко-фашистской армии, то битва под Курском поставила ее перед катастрофой.<br>— Маршал А.М. Василевский</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/kursk_battle.jpg' %}" alt="Курская дуга" class="img-fluid w-100">
+                    <div class="img-caption">Немецкие танки перед началом операции "Цитадель", июль 1943</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры сражения</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">дней битвы</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6K+</div>
+                    <div class="stat-label">танков с обеих сторон</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500K</div>
+                    <div class="stat-label">потерь вермахта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">июля - Прохоровка</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника битвы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>5 июля 1943</h4>
+                    <p>Начало немецкого наступления на северном и южном фасах Курского выступа.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>12 июля 1943</h4>
+                    <p>Крупнейшее танковое сражение у Прохоровки. С обеих сторон участвовало до 1200 танков.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>15 июля 1943</h4>
+                    <p>Переход советских войск в контрнаступление на орловском направлении.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>3 августа 1943</h4>
+                    <p>Начало Белгородско-Харьковской наступательной операции "Румянцев".</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>23 августа 1943</h4>
+                    <p>Освобождение Харькова. Официальное завершение Курской битвы.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/prokhorovka.jpg' %}" alt="Сражение под Прохоровкой" class="img-fluid w-100">
+                    <div class="img-caption">Танковое сражение под Прохоровкой 12 июля 1943 года</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Битва под Прохоровкой</h3>
+                <p>12 июля 1943 года произошло крупнейшее в истории танковое сражение в районе станции Прохоровка. В бою сошлись около 800 советских и 400 немецких танков. Несмотря на численное превосходство, немецкие войска не смогли прорвать оборону.</p>
+                <p>Это сражение стало переломным моментом Курской битвы - после него стратегическая инициатива окончательно перешла к Красной Армии.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-calendar-day text-gold me-2"></i>12 июля 1943</li>
+                    <li><i class="fas fa-tank text-gold me-2"></i>1200 танков с обеих сторон</li>
+                    <li><i class="fas fa-fire text-gold me-2"></i>До 18 часов непрерывного боя</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о подвиге</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/prokhorovka_memorial.jpg' %}" class="card-img-top" alt="Прохоровское поле">
+                        <div class="card-body">
+                            <h5 class="card-title">Государственный музей-заповедник "Прохоровское поле"</h5>
+                            <p class="card-text">Мемориальный комплекс на месте танкового сражения.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/bell_prokhorovka.jpg' %}" class="card-img-top" alt="Звонница">
+                        <div class="card-body">
+                            <h5 class="card-title">Звонница на Прохоровском поле</h5>
+                            <p class="card-text">52-метровая звонница в память о погибших танкистах.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/kursk_museum.jpg' %}" class="card-img-top" alt="Музей Курской битвы">
+                        <div class="card-body">
+                            <h5 class="card-title">Музей Курской битвы</h5>
+                            <p class="card-text">Крупнейшая экспозиция, посвященная сражению на Курской дуге.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+     
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Итоги и значение</h2>
+                    <p class="fs-5">Курская битва завершила коренной перелом в войне. После нее вермахт окончательно утратил стратегическую инициативу и перешел к обороне на всех фронтах. Победа под Курском имела огромное международное значение - ускорила выход Италии из войны, укрепила антигитлеровскую коалицию.</p>
+                    <p>27 апреля 2007 года Курску было присвоено звание "Город воинской славы". Память о подвиге советских солдат на Курской дуге сохраняется в многочисленных мемориалах и музеях.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Курской битвы</h3>
+
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/users/articles/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-book me-2"></i>Читать истории</a>
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

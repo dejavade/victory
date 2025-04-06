@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Сертификат</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; margin: 0; padding: 0; }
+        .certificate { 
+            background: url('{{ static_path }}/images/certificate-bg.jpg') no-repeat center center;
+            background-size: cover;
+            width: 210mm; height: 297mm;
+            position: relative;
+            text-align: center;
+            padding-top: 100px;
+        }
+        h1 { color: #8B0000; font-size: 28pt; margin-bottom: 40px; }
+        .user-name { font-size: 22pt; font-weight: bold; margin: 30px 0; }
+        .score { font-size: 18pt; margin: 20px 0; }
+        .medal { margin: 30px 0; height: 100px; }
+        .footer { position: absolute; bottom: 50px; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <h1>СЕРТИФИКАТ</h1>
+        <div>Настоящий сертификат удостоверяет, что</div>
+        <div class="user-name">{{ user.get_full_name }}</div>
+        <div>успешно прошел(а) тест по истории<br>Великой Отечественной войны</div>
+        
+        {% if medal != "none" %}
+        <div class="medal">
+            <img src="{{ static_path }}/images/{{ medal }}-medal.jpg" height="100">
+        </div>
+        {% endif %}
+        
+        <div class="score">
+            Результат: {{ score }} из {{ max_score }} баллов<br>
+            {{ achievement }}
+        </div>
+        
+        <div class="footer">
+            <div>{{ date }}</div>
+        </div>
+    </div>
+</body>
+</html>

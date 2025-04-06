@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+<style>
+
+    .article-detail {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .article-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    
+    @media (max-width: 768px) {
+        .article-detail {
+            padding: 1rem;
+        }
+        
+        .article-content {
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <article class="article-detail">
+                <header class="mb-4">
+                    <h1 class="display-4">{{ article.title }}</h1>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0">
+                            {% if article.author.avatar %}
+                            <img src="{{ article.author.avatar.url }}" 
+                                 class="rounded-circle me-2" 
+                                 width="40" 
+                                 height="40" 
+                                 alt="{{ article.author.get_full_name }}">
+                            {% else %}
+                            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" 
+                                 style="width: 40px; height: 40px;">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-0">{{ article.author.get_full_name }}</h6>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar-alt"></i> {{ article.created_at|date:"d.m.Y H:i" }}
+                                {% if article.updated_at != article.created_at %}
+                                <span class="ms-2"><i class="fas fa-edit"></i> Обновлено: {{ article.updated_at|date:"d.m.Y H:i" }}</span>
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </header>
+                
+                {% if article.image %}
+                <figure class="figure mb-4">
+                    <img src="{{ article.image.url }}" 
+                         class="figure-img img-fluid rounded" 
+                         alt="{{ article.title }}">
+                    <figcaption class="figure-caption text-center">{{ article.title }}</figcaption>
+                </figure>
+                {% endif %}
+                
+                <div class="article-content mb-5">
+                    {{ article.content|linebreaks }}
+                </div>
+                
+                <footer class="border-top pt-3">
+                    <a href="{% url 'articles_list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left"></i> Вернуться к списку статей
+                    </a>
+                    
+                    
+            
+                </footer>
+            </article>
+        </div>
+    </div>
+</div>
+{% endblock %}

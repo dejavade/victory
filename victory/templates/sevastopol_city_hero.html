@@ -1,0 +1,312 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Севастополь - город-герой</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --blue: #0057b8;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/sevastopol_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--blue);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 87, 184, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--blue);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--blue));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Севастополь - город-герой</h1>
+            <p class="lead">Дважды прославленный город русской морской славы</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Город морской доблести</h2>
+                    <p class="fs-5">8 мая 1965 года Севастополю было присвоено звание города-героя за выдающиеся заслуги перед Родиной, массовый героизм и мужество, проявленные защитниками города в борьбе за свободу и независимость Отечества.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Оборона Севастополя 1941-1942</h3>
+                <p>250-дневная оборона Севастополя (30 октября 1941 - 4 июля 1942) стала одной из самых героических страниц Великой Отечественной войны. Город выдержал три штурма превосходящих сил противника.</p>
+                <p>Защитники Севастополя сковали значительные силы врага, сорвав планы немецкого командования по быстрому захвату Кавказа. Враг потерял здесь до 300 тысяч солдат и офицеров.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Севастополь нельзя взять, его можно только отвоевать!<br>— Адмирал Филипп Октябрьский</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/sevastopol_defense.jpg' %}" alt="Оборона Севастополя" class="img-fluid w-100">
+                    <div class="img-caption">Артиллеристы ведут огонь по врагу, 1942 год</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника обороны</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>30 октября 1941</h4>
+                    <p>Начало обороны Севастополя. Первые бои на подступах к городу.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>7 ноября 1941</h4>
+                    <p>Первый штурм Севастополя. Героическая оборона Балаклавы.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>17 декабря 1941</h4>
+                    <p>Второй штурм. Бои за Макензиевы горы и долину смерти.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>7 июня 1942</h4>
+                    <p>Третий, решающий штурм Севастополя.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>4 июля 1942</h4>
+                    <p>Оставление города после 250 дней обороны.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>9 мая 1944</h4>
+                    <p>Освобождение Севастополя советскими войсками.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/sapun_gora.jpg' %}" alt="Сапун-гора" class="img-fluid w-100">
+                    <div class="img-caption">Штурм Сапун-горы 7 мая 1944 года</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Штурм Сапун-горы</h3>
+                <p>Ключевым событием освобождения Севастополя стал штурм Сапун-горы - главного оборонительного рубежа немцев. Бой продолжался весь день 7 мая 1944 года.</p>
+                <p>Сегодня на Сапун-горе создан мемориальный комплекс с диорамой "Штурм Сапун-горы 7 мая 1944 года" - одним из самых масштабных произведений батальной живописи.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-monument text-gold me-2"></i>Высота диорамы: 5.5 метров</li>
+                    <li><i class="fas fa-ruler-combined text-gold me-2"></i>Длина: 25.5 метров</li>
+                    <li><i class="fas fa-history text-gold me-2"></i>Открытие: 4 ноября 1959 года</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Памятные места</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/malinovsky.jpg' %}" class="card-img-top" alt="Памятник солдату и матросу">
+                        <div class="card-body">
+                            <h5 class="card-title">Памятник Солдату и Матросу</h5>
+                            <p class="card-text">Монумент в честь воинов Приморской армии и моряков Черноморского флота.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/35battery.jpg' %}" class="card-img-top" alt="35-я береговая батарея">
+                        <div class="card-body">
+                            <h5 class="card-title">35-я береговая батарея</h5>
+                            <p class="card-text">Последний рубеж обороны Севастополя в июле 1942 года.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/diorama.jpg' %}" class="card-img-top" alt="Диорама">
+                        <div class="card-body">
+                            <h5 class="card-title">Диорама "Штурм Сапун-горы"</h5>
+                            <p class="card-text">Крупнейшее произведение батальной живописи в мире.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Наследие подвига</h2>
+                    <p class="fs-5">Севастополь - единственный город, удостоенный двух Георгиевских знамен: за оборону в Крымской войне 1854-1855 годов и в Великой Отечественной войне. Это символ неразрывной связи поколений защитников Отечества.</p>
+                    <p>Сегодня Севастополь остается городом русской славы, где бережно хранят память о героях и их бессмертном подвиге.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Севастополя</h3>
+            <p class="mb-4">Присоединяйтесь к проекту "Морская слава России"</p>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+            
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

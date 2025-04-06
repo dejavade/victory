@@ -1,0 +1,363 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тула - город-герой</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --orange: #FF8C00;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/tula_kremlin.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--orange);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 140, 0, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--orange);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--orange);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Тула - город-герой</h1>
+            <p class="lead">Непокорённый арсенал и щит России</p>
+        </div>
+    </header>
+
+ 
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Город оружейной славы</h2>
+                    <p class="fs-5">7 декабря 1976 года Туле было присвоено звание города-героя за мужество и стойкость, проявленные защитниками города в борьбе с немецко-фашистскими захватчиками в годы Великой Отечественной войны.</p>
+                </div>
+            </div>
+        </section>
+
+ 
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Оборона Тулы 1941 года</h3>
+                <p>С 24 октября по 5 декабря 1941 года Тула выдержала осаду превосходящих сил вермахта. Несмотря на попытки врага окружить город и прорвать оборону, защитники Тулы не позволили немецким войскам взять город.</p>
+                <p>Тульский рабочий полк, истребительные батальоны и регулярные части Красной Армии создали непреодолимую оборону. Город снабжал фронт оружием и боеприпасами, продолжая работать под обстрелами.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Тула - это щит, который защитил южные подступы к Москве.<br>— Маршал Г.К. Жуков</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/tula_defense.jpg' %}" alt="Оборона Тулы" class="img-fluid w-100">
+                    <div class="img-caption">Бойцы Тульского рабочего полка, октябрь 1941 года</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры подвига</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">дней обороны</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100K</div>
+                    <div class="stat-label">защитников</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1.5K</div>
+                    <div class="stat-label">орудий выпущено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">дней оккупации</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника обороны</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>24 октября 1941</h4>
+                    <p>Начало обороны Тулы. Формирование Тульского рабочего полка.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>29 октября 1941</h4>
+                    <p>Первые атаки немецких войск на город. Отражение наступления.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>30 октября 1941</h4>
+                    <p>Массовый штурм Тулы. Героическая оборона оружейного завода.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>7 ноября 1941</h4>
+                    <p>Парад на площади Ленина, поднявший боевой дух защитников.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>5 декабря 1941</h4>
+                    <p>Начало контрнаступления советских войск под Тулой.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>16 декабря 1941</h4>
+                    <p>Полное снятие угрозы захвата города.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/tula_arsenal.jpg' %}" alt="Тульский арсенал" class="img-fluid w-100">
+                    <div class="img-caption">Рабочие Тульского оружейного завода за сборкой оружия, 1941 год</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Тульский арсенал</h3>
+                <p>В дни обороны тульские оружейники выпускали до 1200 винтовок и 1000 пистолетов-пулемётов Шпагина ежедневно. Под бомбёжками рабочие ремонтировали танки, орудия и другую технику.</p>
+                <p>Всего за годы войны тульские заводы произвели:</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-gun text-gold me-2"></i>1,300,000 винтовок и карабинов</li>
+                    <li><i class="fas fa-gun text-gold me-2"></i>600,000 пистолетов-пулемётов ППШ</li>
+                    <li><i class="fas fa-cog text-gold me-2"></i>7,000 авиационных пушек</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Памятные места</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/tula_kremlin_memorial.jpg' %}" class="card-img-top" alt="Мемориал в Тульском кремле">
+                        <div class="card-body">
+                            <h5 class="card-title">Мемориал в Тульском кремле</h5>
+                            <p class="card-text">Памятник защитникам Тулы в Великой Отечественной войне.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/weapons_museum.jpg' %}" class="card-img-top" alt="Музей оружия">
+                        <div class="card-body">
+                            <h5 class="card-title">Тульский музей оружия</h5>
+                            <p class="card-text">Один из старейших музеев России, основанный в 1724 году.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/eternal_flame_tula.jpg' %}" class="card-img-top" alt="Вечный огонь">
+                        <div class="card-body">
+                            <h5 class="card-title">Площадь Победы</h5>
+                            <p class="card-text">Мемориальный комплекс с Вечным огнём и стелой "Тула - город-герой".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Наследие подвига</h2>
+                    <p class="fs-5">Тула стала единственным городом-героем, который так и не был взят врагом, несмотря на ожесточённые бои и осаду. Подвиг туляков позволил сорвать планы немецкого командования по охвату Москвы с юга.</p>
+                    <p>Сегодня Тула сохраняет статус оружейной столицы России и бережно хранит память о героической обороне 1941 года.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Тулы</h3>
+ 
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

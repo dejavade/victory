@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Вход | 80 лет Победы{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <script>
+        window.location.href = "{% url 'profile' %}";
+    </script>
+{% else %}
+<div class="form-container">
+    <h2>Вход</h2>
+    
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        
+
+        {{ form.as_p }}
+        
+
+        {% if form.errors %}
+            <div class="error-messages">
+                {% for field in form %}
+                    {% if field.errors %}
+                        <div class="error-message">
+                            <strong>{{ field.label }}:</strong>
+                            <ul>
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <button type="submit">Войти</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

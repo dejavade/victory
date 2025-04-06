@@ -1,0 +1,356 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керчь - город-герой</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --crimson: #8b0000;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/kerch_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--crimson);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(139, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--crimson);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--crimson));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--crimson);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Керчь - город-герой</h1>
+            <p class="lead">Город, переживший две оккупации и ставший символом несгибаемого мужества</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Город воинской славы</h2>
+                    <p class="fs-5">14 сентября 1973 года Керчи было присвоено звание города-героя за выдающиеся заслуги перед Родиной, массовый героизм и мужество, проявленные защитниками города в борьбе с немецко-фашистскими захватчиками.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Аджимушкайские каменоломни</h3>
+                <p>С мая по октябрь 1942 года в Аджимушкайских каменоломнях вела оборону часть войск Крымского фронта и местные жители. В условиях нехватки воды, пищи и медикаментов защитники держались 170 дней.</p>
+                <p>Немцы применяли против них газовые атаки, взрывы и обвалы. Из примерно 13,000 человек, спустившихся в каменоломни, выжили только 48.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Мы умираем, но не сдаёмся!<br>— Надпись на стене каменоломни</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/adzhimushkay.jpg' %}" alt="Аджимушкайские каменоломни" class="img-fluid w-100">
+                    <div class="img-caption">Вход в Аджимушкайские каменоломни, современный вид</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры подвига</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">оккупации</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">170</div>
+                    <div class="stat-label">дней в каменоломнях</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15K</div>
+                    <div class="stat-label">жертв Багеровского рва</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">246</div>
+                    <div class="stat-label">дней второй оккупации</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника событий</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Ноябрь 1941</h4>
+                    <p>Первое взятие Керчи немецкими войсками.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>30 декабря 1941</h4>
+                    <p>Освобождение Керчи в ходе Керченско-Феодосийской десантной операции.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>15 мая 1942</h4>
+                    <p>Второе взятие Керчи после отступления советских войск.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>май-октябрь 1942</h4>
+                    <p>Оборона Аджимушкайских каменоломен.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>11 апреля 1944</h4>
+                    <p>Окончательное освобождение Керчи в ходе Крымской операции.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/elitegen.jpg' %}" alt="Эльтигенский десант" class="img-fluid w-100">
+                    <div class="img-caption">Бойцы Эльтигенского десанта, ноябрь 1943</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Эльтигенский десант</h3>
+                <p>1 ноября 1943 года началась Керченско-Эльтигенская десантная операция. В районе посёлка Эльтиген (ныне Героевское) высадилось около 6,000 бойцов.</p>
+                <p>36 дней десантники удерживали плацдарм, получивший название "Огненная земля". Из 6,000 человек выжили только 1,500, но их подвиг отвлёк значительные силы врага и способствовал успеху основной операции.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-medal text-gold me-2"></i>61 участник получил звание Героя Советского Союза</li>
+                    <li><i class="fas fa-ship text-gold me-2"></i>Десант доставлен на 119 катерах и шлюпках</li>
+                    <li><i class="fas fa-fire text-gold me-2"></i>Плацдарм получил название "Огненная земля"</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о героях</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/memorial_obelisks.jpg' %}" class="card-img-top" alt="Обелиск Славы">
+                        <div class="card-body">
+                            <h5 class="card-title">Обелиск Славы</h5>
+                            <p class="card-text">Первый памятник в СССР, посвящённый событиям Великой Отечественной войны (1944 г.).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/adzhimushkay_museum.jpg' %}" class="card-img-top" alt="Музей в каменоломнях">
+                        <div class="card-body">
+                            <h5 class="card-title">Музей в Аджимушкайских каменоломнях</h5>
+                            <p class="card-text">Подземный мемориал героической обороны 1942 года.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/elitegen_memorial.jpg' %}" class="card-img-top" alt="Памятник Эльтигенскому десанту">
+                        <div class="card-body">
+                            <h5 class="card-title">Мемориал Эльтигенскому десанту</h5>
+                            <p class="card-text">Памятник "Парус" и музей в Героевском (бывшем Эльтигене).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+ 
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Наследие подвига</h2>
+                    <p class="fs-5">Керчь - единственный город, переживший две оккупации в годы Великой Отечественной войны. За время боевых действий город был практически полностью разрушен, погибло около 85% его жителей.</p>
+                    <p>Сегодня Керчь восстала из руин и стала символом возрождения. Память о подвиге защитников города живёт в мемориалах, музеях и сердцах благодарных потомков.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Керчи</h3>
+            <p class="mb-4">Присоединяйтесь к проекту "Керчь - город героев"</p>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

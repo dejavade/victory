@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-danger mb-5">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="mb-0 text-center">
+                        <i class="fas fa-star"></i> Тест по Великой Отечественной войне
+                    </h2>
+                </div>
+                
+                <div class="card-body">
+                    <form method="post" action="{% url 'ww2_test' %}" id="test-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="answers" id="answers-input">
+                        
+                        {% for question in questions %}
+                        <div class="mb-4">
+                            <h5 class="fw-bold">{{ question.number }}. {{ question.question }}</h5>
+                            {% for option in question.options %}
+                            <div class="form-check py-1">
+                                <input class="form-check-input" type="radio" 
+                                    name="question-{{ question.number }}" 
+                                    id="question-{{ question.number }}-{{ forloop.counter }}" 
+                                    value="{{ option }}" required>
+                                <label class="form-check-label" for="question-{{ question.number }}-{{ forloop.counter }}">
+                                    {{ option }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if not forloop.last %}<hr>{% endif %}
+                        {% endfor %}
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="fas fa-check-circle"></i> Завершить тест
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('test-form').addEventListener('submit', function(e) {
+
+    const answers = {};
+    const radioButtons = document.querySelectorAll('input[type="radio"]:checked');
+    
+    radioButtons.forEach(radio => {
+        const questionNum = radio.name.split('-')[1];
+        answers[questionNum] = radio.value;
+    });
+    
+
+    if (Object.keys(answers).length !== 30) {
+        alert('Пожалуйста, ответьте на все вопросы!');
+        e.preventDefault();
+        return;
+    }
+    
+
+    document.getElementById('answers-input').value = JSON.stringify(answers);
+});
+</script>
+{% endblock %}

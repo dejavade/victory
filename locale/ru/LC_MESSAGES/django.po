@@ -1,0 +1,112 @@
+# Ошибки для полей формы
+msgid "This field is required."
+msgstr "Это поле обязательно для заполнения."
+
+msgid "Enter a valid email address."
+msgstr "Введите правильный адрес электронной почты."
+
+msgid "Password must be at least 8 characters long."
+msgstr "Пароль должен быть не менее 8 символов."
+
+msgid "This password is too common."
+msgstr "Этот пароль слишком распространён."
+
+msgid "This password is too short. It must contain at least 8 characters."
+msgstr "Этот пароль слишком короткий. Он должен содержать не менее 8 символов."
+
+msgid "The two password fields didn’t match."
+msgstr "Пароли не совпадают."
+
+msgid "Enter a valid date."
+msgstr "Введите правильную дату."
+
+msgid "Invalid choice."
+msgstr "Неверный выбор."
+
+msgid "Please enter a valid username."
+msgstr "Пожалуйста, введите правильное имя пользователя."
+
+msgid "The email address is already in use."
+msgstr "Этот адрес электронной почты уже используется."
+
+msgid "The username is already taken."
+msgstr "Это имя пользователя уже занято."
+
+msgid "Passwords don't match."
+msgstr "Пароли не совпадают."
+
+msgid "Please enter a valid password."
+msgstr "Пожалуйста, введите правильный пароль."
+
+msgid "This field is required."
+msgstr "Это поле обязательно для заполнения."
+
+msgid "Enter a valid username or email."
+msgstr "Введите правильное имя пользователя или адрес электронной почты."
+
+msgid "Your passwords must match."
+msgstr "Ваши пароли должны совпадать."
+
+# Сообщения об успехе
+msgid "Registration successful!"
+msgstr "Регистрация прошла успешно!"
+
+msgid "Please log in to continue."
+msgstr "Пожалуйста, войдите в систему, чтобы продолжить."
+
+msgid "Password change successful."
+msgstr "Изменение пароля прошло успешно."
+
+msgid "Your profile has been updated."
+msgstr "Ваш профиль был обновлён."
+
+# Ошибки авторизации
+msgid "Please enter a correct username and password."
+msgstr "Пожалуйста, введите правильное имя пользователя и пароль."
+
+msgid "This account is inactive."
+msgstr "Этот аккаунт неактивен."
+
+msgid "Your account has been disabled."
+msgstr "Ваш аккаунт был заблокирован."
+
+# Общие сообщения
+msgid "You are not authorized to view this page."
+msgstr "У вас нет прав для просмотра этой страницы."
+
+msgid "Your session has expired."
+msgstr "Ваша сессия истекла."
+
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Пожалуйста, попробуйте снова."
+
+msgid "Invalid input. Please check your data."
+msgstr "Неверный ввод. Пожалуйста, проверьте ваши данные."
+
+msgid "Action successful."
+msgstr "Действие выполнено успешно."
+
+msgid "Please fix the errors below."
+msgstr "Пожалуйста, исправьте ошибки ниже."
+
+msgid "Please fill out this field."
+msgstr "Пожалуйста, заполните это поле."
+
+msgid "The link has expired."
+msgstr "Срок действия ссылки истек."
+
+# Ошибки валидации
+msgid "This value must be a valid email address."
+msgstr "Это значение должно быть допустимым адресом электронной почты."
+
+msgid "This value must be a valid URL."
+msgstr "Это значение должно быть допустимым URL."
+
+msgid "This value must be an integer."
+msgstr "Это значение должно быть целым числом."
+
+msgid "This field must be true."
+msgstr "Это поле должно быть заполнено как истинное."
+
+msgid "This field must be false."
+msgstr "Это поле должно быть заполнено как ложное."

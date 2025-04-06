@@ -1,0 +1,359 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Восточно-Прусская операция - штурм цитадели германского милитаризма</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --burgundy: #800020;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/east_prussia_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--burgundy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(128, 0, 32, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--burgundy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--burgundy);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Восточно-Прусская операция</h1>
+            <p class="lead">Штурм цитадели германского милитаризма (13 января - 25 апреля 1945)</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Последний оплот Третьего рейха</h2>
+                    <p class="fs-5">Восточно-Прусская стратегическая наступательная операция стала одной из самых сложных и кровопролитных операций завершающего этапа войны. Немецкое командование превратило Восточную Пруссию в мощный укрепрайон с 7 оборонительными рубежами глубиной до 200 км.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Прорыв немецкой обороны</h3>
+                <p>Операция началась 13 января 1945 года наступлением 3-го Белорусского фронта под командованием генерала армии И.Д. Черняховского. Несмотря на ожесточенное сопротивление, к 26 января советские войска прорвали основные оборонительные рубежи и вышли к Балтийскому морю, отрезав восточно-прусскую группировку.</p>
+                <p>Особенно тяжелые бои развернулись за города-крепости Кёнигсберг, Пиллау и за Земландский полуостров. Немцы дрались с отчаянием обреченных, используя все преимущества местности и мощные укрепления.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Нигде в Германии не воевали так ожесточенно, как в Восточной Пруссии.<br>— Генерал О. Ляш, комендант Кёнигсберга</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/east_prussia_battle.jpg' %}" alt="Бои в Восточной Пруссии" class="img-fluid w-100">
+                    <div class="img-caption">Советские войска штурмуют немецкие укрепления, январь 1945</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры операции</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">103</div>
+                    <div class="stat-label">дня сражений</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">580K</div>
+                    <div class="stat-label">потерь вермахта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">дивизий уничтожено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">апреля - падение Кёнигсберга</div>
+                </div>
+            </div>
+        </section>
+
+   
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника операции</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>13 января 1945</h4>
+                    <p>Начало наступления 3-го Белорусского фронта.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>26 января 1945</h4>
+                    <p>Выход к Балтийскому морю, рассечение группировки.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>10 февраля 1945</h4>
+                    <p>Завершение ликвидации хейльсбергской группировки.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>6-9 апреля 1945</h4>
+                    <p>Штурм Кёнигсберга - ключевой крепости региона.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>25 апреля 1945</h4>
+                    <p>Завершение операции взятием Пиллау.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/konigsberg_assault.jpg' %}" alt="Штурм Кёнигсберга" class="img-fluid w-100">
+                    <div class="img-caption">Штурм крепости Кёнигсберг, апрель 1945</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Штурм Кёнигсберга</h3>
+                <p>Операция по взятию Кёнигсберга (6-9 апреля 1945) стала образцом хорошо подготовленного штурма мощной крепости. Город защищали 130 тыс. солдат при 4 тыс. орудий. Советское командование сосредоточило 137 тыс. человек, 5 тыс. орудий и 500 танков.</p>
+                <p>После трехдневного штурма гарнизон капитулировал. В плен сдались 93 853 солдата и офицера во главе с комендантом генералом О. Ляшем. Потери Красной Армии составили около 3 700 человек убитыми.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-calendar-day text-gold me-2"></i>6-9 апреля 1945</li>
+                    <li><i class="fas fa-fort text-gold me-2"></i>15 фортов и 400 ДОТов</li>
+                    <li><i class="fas fa-medal text-gold me-2"></i>98 частей получили наименование "Кёнигсбергских"</li>
+                </ul>
+            </div>
+        </section>
+
+   
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о подвиге</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/kaliningrad_memorial.jpg' %}" class="card-img-top" alt="Мемориал 1200 гвардейцам">
+                        <div class="card-body">
+                            <h5 class="card-title">Мемориал 1200 гвардейцам</h5>
+                            <p class="card-text">Памятник воинам 11-й гвардейской армии в Калининграде.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/fort_memorial.jpg' %}" class="card-img-top" alt="Форт №5">
+                        <div class="card-body">
+                            <h5 class="card-title">Форт №5 "Король Фридрих-Вильгельм III"</h5>
+                            <p class="card-text">Мемориальный комплекс в Калининграде.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/museum_kaliningrad.jpg' %}" class="card-img-top" alt="Музей в Калининграде">
+                        <div class="card-body">
+                            <h5 class="card-title">Музей "Блиндаж"</h5>
+                            <p class="card-text">Бункер Ляша, где была подписана капитуляция.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+   
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Итоги и значение</h2>
+                    <p class="fs-5">Восточно-Прусская операция ликвидировала последний плацдарм вермахта, угрожавший флангу советских войск, наступавших на Берлин. Была уничтожена 580-тысячная группировка противника, что значительно ослабило немецкую оборону.</p>
+                    <p>За мужество и героизм в ходе операции более 1 000 воинов удостоены звания Героя Советского Союза, сотни частей получили почетные наименования. 9 июня 1945 года была учреждена медаль "За взятие Кёнигсберга", которой награждено около 760 тыс. человек.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях Восточно-Прусской операции</h3>
+
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/users/articles/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-book me-2"></i>Читать истории</a>
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

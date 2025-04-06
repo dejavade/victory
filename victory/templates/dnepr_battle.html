@@ -1,0 +1,360 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Битва за Днепр - крупнейшее сражение Великой Отечественной войны</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --burgundy: #800020;
+            --dark: #2a2a2a;
+        }
+        
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static "images/dnepr_bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--burgundy);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .img-container {
+            position: relative;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .img-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(128, 0, 32, 0.8);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            border: 2px solid var(--gold);
+        }
+        
+        .memorial-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--gold), var(--burgundy));
+            color: white;
+            padding: 50px 0;
+            margin-top: 70px;
+        }
+        
+        .battle-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--burgundy);
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Битва за Днепр</h1>
+            <p class="lead">Крупнейшее сражение Великой Отечественной войны</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Грандиозная стратегическая операция</h2>
+                    <p class="fs-5">Битва за Днепр (26 августа - 23 декабря 1943) стала одной из самых масштабных операций Красной Армии, в ходе которой были освобождены Левобережная Украина, Донбасс и Киев. В сражении участвовало до 4 млн человек с обеих сторон.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <h3 class="mb-4">Форсирование Днепра</h3>
+                <p>Немецкое командование создало на правом берегу Днепра мощную оборонительную линию - "Восточный вал". Однако советские войска с ходу начали форсирование реки на участке фронта протяженностью 750 км.</p>
+                <p>В ночь на 22 сентября 1943 года первые подразделения 13-й армии форсировали Днепр у села Войсковое. К концу сентября было создано 23 плацдарма, некоторые из них не превышали 1-2 км по фронту и несколько сотен метров в глубину.</p>
+                <div class="highlight">
+                    <p><i class="fas fa-quote-left me-2"></i>Днепр был для нас не просто водной преградой, а последним крупным оборонительным рубежом на Востоке.<br>— Генерал-фельдмаршал Э. Манштейн</p>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/dnepr_crossing.jpg' %}" alt="Форсирование Днепра" class="img-fluid w-100">
+                    <div class="img-caption">Советские солдаты форсируют Днепр под огнем противника, сентябрь 1943</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Цифры операции</h2>
+            <div class="battle-stats">
+                <div class="stat-item">
+                    <div class="stat-number">4M</div>
+                    <div class="stat-label">участников с обеих сторон</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">750</div>
+                    <div class="stat-label">км фронта форсирования</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2438</div>
+                    <div class="stat-label">Героя Советского Союза</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">ноября - освобождение Киева</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Хроника битвы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>26 августа 1943</h4>
+                    <p>Начало Черниговско-Полтавской операции - первого этапа битвы за Днепр.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>22 сентября 1943</h4>
+                    <p>Первые успешные форсирования Днепра в районах Войсковое и Домоткань.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>24 сентября 1943</h4>
+                    <p>Создание Букринского плацдарма южнее Киева.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>6 ноября 1943</h4>
+                    <p>Освобождение Киева в результате Киевской наступательной операции.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>23 декабря 1943</h4>
+                    <p>Завершение битвы за Днепр. Красная Армия вышла на подступы к Западной Украине.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="img-container">
+                    <img src="{% static 'images/kirovograd.jpg' %}" alt="Освобождение Киева" class="img-fluid w-100">
+                    <div class="img-caption">Советские войска в освобожденном Киеве, 6 ноября 1943 года</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Освобождение Киева</h3>
+                <p>6 ноября 1943 года в результате стремительного удара с Лютежского плацдарма был освобожден Киев. Это стало возможным благодаря военной хитрости - пока немцы ожидали главного удара с Букринского плацдарма, основные силы были скрытно переброшены на север.</p>
+                <p>Освобождение столицы Украины имело огромное политическое и моральное значение. В Москве был дан салют 24 залпами из 324 орудий - первый салют первой степени за время войны.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-calendar-day text-gold me-2"></i>6 ноября 1943</li>
+                    <li><i class="fas fa-flag text-gold me-2"></i>648 частей получили наименование "Киевских"</li>
+                    <li><i class="fas fa-medal text-gold me-2"></i>17 500 бойцов награждены медалями и орденами</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="section-title text-center">Память о подвиге</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/mother_motherland.jpg' %}" class="card-img-top" alt="Родина-мать">
+                        <div class="card-body">
+                            <h5 class="card-title">Монумент "Родина-мать" в Киеве</h5>
+                            <p class="card-text">102-метровая скульптура в память о героях войны.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/dnepr_memorial.jpg' %}" class="card-img-top" alt="Памятник форсированию">
+                        <div class="card-body">
+                            <h5 class="card-title">Памятник форсированию Днепра</h5>
+                            <p class="card-text">Мемориальный комплекс в Каневе.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card memorial-card">
+                        <img src="{% static 'images/museum_kiiv.jpg' %}" class="card-img-top" alt="Музей ВОВ в Киеве">
+                        <div class="card-body">
+                            <h5 class="card-title">Музей Великой Отечественной войны</h5>
+                            <p class="card-text">Крупнейшая экспозиция о битве за Днепр.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="text-center mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Итоги и значение</h2>
+                    <p class="fs-5">Битва за Днепр завершилась полным успехом Красной Армии. Были освобождены важнейшие промышленные районы, созданы условия для освобождения Правобережной Украины. За мужество и героизм 2438 воинов удостоены звания Героя Советского Союза - это больше, чем за любую другую операцию войны.</p>
+                    <p>Форсирование Днепра стало примером массового героизма советских солдат. Память о подвиге сохраняется в многочисленных мемориалах, музеях и названиях улиц по всей стране.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-4">Сохраним память о героях битвы за Днепр</h3>
+ 
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <a href="/users/articles/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-book me-2"></i>Читать истории</a>
+                <a href="/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-landmark me-2"></i>Главная</a>
+                <a href="/users/my_cabinet/" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-user me-2"></i>Личный кабинет</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
