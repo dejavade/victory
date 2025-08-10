@@ -45,7 +45,7 @@ class LessonForm(forms.ModelForm):
 class HeroMemoryForm(forms.ModelForm):
     class Meta:
         model = HeroMemory
-        fields = ['photo', 'full_name', 'rank', 'description']
+        fields = ['photo', 'full_name', 'rank', 'description', 'slug']  # Добавили slug
         widgets = {
             'photo': forms.FileInput(attrs={
                 'class': 'form-control',
@@ -66,8 +66,26 @@ class HeroMemoryForm(forms.ModelForm):
                 'required': True,
                 'placeholder': 'Расскажите о боевом пути и подвигах'
             }),
+            'slug': forms.HiddenInput()  # Добавляем скрытое поле для slug
         }
 
+    def clean(self):
+        cleaned_data = super().clean()
+        full_name = cleaned_data.get('full_name')
+        
+        # Автоматически генерируем slug, если он не указан
+        if full_name and not cleaned_data.get('slug'):
+            cleaned_data['slug'] = f"{slugify(full_name)}-{int(time.time())}"[:200]
+            
+        return cleaned_data
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if not instance.slug:
+            instance.slug = f"{slugify(instance.full_name)}-{int(time.time())}"[:200]
+        if commit:
+            instance.save()
+        return instance
 class CustomUserChangeForm(forms.ModelForm):
     class Meta:
         model = CustomUser
@@ -78,10 +96,12 @@ class CustomUserChangeForm(forms.ModelForm):
         if 'instance' not in kwargs or not isinstance(kwargs['instance'], CustomUser):
             raise ValueError("Форма требует существующего пользователя")
         super().__init__(*args, **kwargs)
+
+
 class NewsForm(forms.ModelForm):
     class Meta:
         model = News
-        fields = ['title', 'content', 'image']
+        fields = ['title', 'content', 'image', 'slug']  # Добавили slug
         widgets = {
             'title': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -92,6 +112,7 @@ class NewsForm(forms.ModelForm):
                 'rows': 5,
                 'placeholder': 'Введите содержание новости'
             }),
+            'slug': forms.HiddenInput()  # Добавляем скрытое поле для slug
         }
         labels = {
             'title': 'Заголовок новости',
@@ -102,19 +123,50 @@ class NewsForm(forms.ModelForm):
             'image': 'Загрузите изображение для новости (необязательно)'
         }
 
+    def clean(self):
+        cleaned_data = super().clean()
+        title = cleaned_data.get('title')
+        
+        # Автоматически генерируем slug, если он не указан
+        if title and not cleaned_data.get('slug'):
+            cleaned_data['slug'] = f"{slugify(title)}-{int(time.time())}"[:200]
+            
+        return cleaned_data
+    
+
+
 class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
-        fields = ['title', 'content', 'image']
+        fields = ['title', 'content', 'image', 'slug']  # Добавили slug
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control'}),
             'content': forms.Textarea(attrs={'class': 'form-control', 'rows': 5}),
+            'slug': forms.HiddenInput()  # Скрытое поле для slug
         }
         labels = {
             'title': 'Заголовок статьи',
             'content': 'Текст статьи',
             'image': 'Изображение (необязательно)'
         }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        title = cleaned_data.get('title')
+        
+        # Автоматически генерируем slug, если он не указан
+        if title and not cleaned_data.get('slug'):
+            cleaned_data['slug'] = f"{slugify(title)}-{int(time.time())}"[:200]
+            
+        return cleaned_data
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if not instance.slug:
+            instance.slug = f"{slugify(instance.title)}-{int(time.time())}"[:200]
+        if commit:
+            instance.save()
+        return instance
 
 class AvatarUploadForm(forms.ModelForm):
     class Meta:
